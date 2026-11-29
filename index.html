@@ -1,750 +1,289 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Utsav – Event Planner</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg: #f6f3f8;
-        --card: #fff;
-        --ink: #1d2a2a;
-        --mute: #66737a;
-        --line: #e5dfe9;
-        --pea: #0f4c4a;
-        --gold: #f2a900;
-        --rose: #c2185b;
-        --ok: #2e7d32;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        font-family: "DM Sans", system-ui, sans-serif;
-        background: var(--bg);
-        color: var(--ink);
-        display: grid;
-        grid-template-columns: 250px 1fr;
-        min-height: 100vh;
-      }
-      h1,
-      h2,
-      h3 {
-        font-family: "Fraunces", Georgia, serif;
-        margin: 0;
-      }
-      aside {
-        background: var(--pea);
-        color: #fff;
-        padding: 22px 16px;
-        position: sticky;
-        top: 0;
-        height: 100vh;
-        overflow: auto;
-      }
-      aside h1 {
-        font-size: 26px;
-        color: var(--gold);
-        margin-bottom: 18px;
-      }
-      aside label {
-        font-size: 13px;
-        opacity: 0.8;
-      }
-      select,
-      input,
-      textarea {
-        font: inherit;
-        padding: 9px 10px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: #fff;
-        color: var(--ink);
-        width: 100%;
-      }
-      aside select {
-        margin: 6px 0 10px;
-      }
-      nav button {
-        display: block;
-        width: 100%;
-        text-align: left;
-        background: none;
-        border: 0;
-        color: #d5e6e4;
-        padding: 11px 12px;
-        border-radius: 8px;
-        font: inherit;
-        cursor: pointer;
-        margin-top: 2px;
-      }
-      nav button.on {
-        background: #ffffff1f;
-        color: #fff;
-        font-weight: 700;
-      }
-      nav button:hover {
-        background: #ffffff14;
-      }
-      button:focus-visible,
-      input:focus-visible,
-      select:focus-visible {
-        outline: 3px solid var(--gold);
-        outline-offset: 1px;
-      }
-      .btn {
-        background: var(--pea);
-        color: #fff;
-        border: 0;
-        padding: 10px 16px;
-        border-radius: 8px;
-        font: inherit;
-        font-weight: 500;
-        cursor: pointer;
-      }
-      .btn.gold {
-        background: var(--gold);
-        color: #2b1d00;
-      }
-      .btn.ghost {
-        background: none;
-        color: var(--rose);
-        padding: 6px 8px;
-      }
-      main {
-        padding: 28px;
-        max-width: 1000px;
-        width: 100%;
-      }
-      .hero {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 26px;
-        display: flex;
-        justify-content: space-between;
-        gap: 20px;
-        flex-wrap: wrap;
-        align-items: center;
-        border-left: 8px solid var(--gold);
-      }
-      .hero h2 {
-        font-size: 30px;
-      }
-      .hero p {
-        margin: 6px 0 0;
-        color: var(--mute);
-      }
-      .count {
-        text-align: center;
-        font-family: "Fraunces", serif;
-      }
-      .count b {
-        display: block;
-        font-size: 68px;
-        line-height: 1;
-        color: var(--rose);
-      }
-      .count span {
-        color: var(--mute);
-        font-family: "DM Sans", sans-serif;
-      }
-      .stats {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-        gap: 14px;
-        margin: 18px 0;
-      }
-      .stat {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 16px;
-      }
-      .stat b {
-        font-size: 26px;
-        font-family: "Fraunces", serif;
-        display: block;
-      }
-      .stat span {
-        color: var(--mute);
-        font-size: 14px;
-      }
-      .bar {
-        height: 10px;
-        background: var(--line);
-        border-radius: 6px;
-        overflow: hidden;
-        margin-top: 8px;
-      }
-      .bar i {
-        display: block;
-        height: 100%;
-        background: var(--ok);
-      }
-      .panel {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 20px;
-        margin-top: 16px;
-      }
-      .panel h3 {
-        margin-bottom: 12px;
-        font-size: 21px;
-      }
-      .row {
-        display: grid;
-        gap: 8px;
-        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-        margin-bottom: 12px;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 15px;
-      }
-      th,
-      td {
-        text-align: left;
-        padding: 10px 8px;
-        border-bottom: 1px solid var(--line);
-      }
-      th {
-        color: var(--mute);
-        font-weight: 500;
-        font-size: 13px;
-      }
-      .tbl {
-        overflow-x: auto;
-      }
-      .tag {
-        padding: 3px 10px;
-        border-radius: 20px;
-        font-size: 13px;
-        cursor: pointer;
-        border: 0;
-        font-family: inherit;
-      }
-      .yes {
-        background: #e3f3e4;
-        color: var(--ok);
-      }
-      .no {
-        background: #fde4ec;
-        color: var(--rose);
-      }
-      .maybe {
-        background: #fff2cc;
-        color: #8a6100;
-      }
-      .task {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        padding: 9px 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .task input {
-        width: auto;
-      }
-      .task.done span {
-        text-decoration: line-through;
-        color: var(--mute);
-      }
-      .task span {
-        flex: 1;
-      }
-      .tl {
-        border-left: 3px solid var(--gold);
-        margin-left: 8px;
-        padding-left: 18px;
-      }
-      .tl div {
-        margin-bottom: 14px;
-        display: flex;
-        gap: 10px;
-        align-items: baseline;
-      }
-      .tl b {
-        min-width: 78px;
-        font-family: "Fraunces", serif;
-      }
-      .empty {
-        color: var(--mute);
-        padding: 14px 0;
-      }
-      .tabs {
-        display: none;
-      }
-      dialog {
-        border: 0;
-        border-radius: 14px;
-        padding: 24px;
-        width: min(440px, 92vw);
-      }
-      dialog::backdrop {
-        background: #0008;
-      }
-      dialog label {
-        display: block;
-        margin: 10px 0 4px;
-        font-size: 14px;
-      }
-      @media (max-width: 760px) {
-        body {
-          grid-template-columns: 1fr;
-        }
-        aside {
-          position: static;
-          height: auto;
-        }
-        nav {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 4px;
-        }
-        nav button {
-          width: auto;
-        }
-        main {
-          padding: 16px;
-        }
-      }
-      @media print {
-        aside,
-        .btn,
-        .ghost,
-        .no-print {
-          display: none !important;
-        }
-        body {
-          display: block;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <aside>
-      <h1>AlhamdUlliah</h1>
-      <label for="evSel">Your events</label>
-      <select id="evSel"></select>
-      <button class="btn gold" id="newEv" style="width: 100%">
-        + New event
-      </button>
-      <nav id="nav" style="margin-top: 18px"></nav>
-    </aside>
-    <main id="view"></main>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utsav – Event Planner</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f4c4a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3f8;--card:#fff;--ink:#1d2a2a;--mute:#66737a;--line:#e5dfe9;--pea:#0f4c4a;--gold:#f2a900;--rose:#c2185b;--ok:#2e7d32}
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;margin:0}
+aside{background:var(--pea);color:#fff;padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+aside h1{font-size:26px;color:var(--gold);margin-bottom:18px}
+aside label{font-size:13px;opacity:.8}
+select,input,textarea{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+aside select{margin:6px 0 10px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#d5e6e4;padding:11px 12px;border-radius:8px;font:inherit;cursor:pointer;margin-top:2px}
+nav button.on{background:#ffffff1f;color:#fff;font-weight:700}
+nav button:hover{background:#ffffff14}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.btn{background:var(--pea);color:#fff;border:0;padding:10px 16px;border-radius:8px;font:inherit;font-weight:500;cursor:pointer}
+.btn.gold{background:var(--gold);color:#2b1d00}
+.btn.ghost{background:none;color:var(--rose);padding:6px 8px}
+main{padding:28px;max-width:1000px;width:100%}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;border-left:8px solid var(--gold)}
+.hero h2{font-size:30px}
+.hero p{margin:6px 0 0;color:var(--mute)}
+.count{text-align:center;font-family:'Fraunces',serif}
+.count b{display:block;font-size:68px;line-height:1;color:var(--rose)}
+.count span{color:var(--mute);font-family:'DM Sans',sans-serif}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{font-size:26px;font-family:'Fraunces',serif;display:block}
+.stat span{color:var(--mute);font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:16px}
+.panel h3{margin-bottom:12px;font-size:21px}
+.row{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500;font-size:13px}
+.tbl{overflow-x:auto}
+.tag{padding:3px 10px;border-radius:20px;font-size:13px;cursor:pointer;border:0;font-family:inherit}
+.yes{background:#e3f3e4;color:var(--ok)}.no{background:#fde4ec;color:var(--rose)}.maybe{background:#fff2cc;color:#8a6100}
+.task{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.task input{width:auto}
+.task.done span{text-decoration:line-through;color:var(--mute)}
+.task span{flex:1}
+.tl{border-left:3px solid var(--gold);margin-left:8px;padding-left:18px}
+.tl div{margin-bottom:14px;display:flex;gap:10px;align-items:baseline}
+.tl b{min-width:78px;font-family:'Fraunces',serif}
+.empty{color:var(--mute);padding:14px 0}
+.tabs{display:none}
+dialog{border:0;border-radius:14px;padding:24px;width:min(440px,92vw)}
+dialog::backdrop{background:#0008}
+dialog label{display:block;margin:10px 0 4px;font-size:14px}
+[hidden]{display:none!important}
+.side-sec{margin-top:22px;border-top:1px solid #ffffff30;padding-top:14px}
+.sbtn{display:block;width:100%;margin-top:6px;background:#ffffff1f;color:#fff;border:0;padding:9px 10px;border-radius:8px;font:inherit;cursor:pointer;text-align:left}
+.sbtn:hover{background:#ffffff33}
+#bk{display:block;margin-top:8px;font-size:12px;opacity:.75}
+#bk.warn{color:var(--gold);opacity:1}
+@media(max-width:760px){body{grid-template-columns:1fr}aside{position:static;height:auto}nav{display:flex;flex-wrap:wrap;gap:4px}nav button{width:auto}main{padding:16px}}
+@media print{aside,.btn,.ghost,.no-print{display:none!important}body{display:block}}
+</style>
+</head>
+<body>
+<aside>
+  <h1>Utsav</h1>
+  <label for="evSel">Your events</label>
+  <select id="evSel"></select>
+  <button class="btn gold" id="newEv" style="width:100%">+ New event</button>
+  <nav id="nav" style="margin-top:18px"></nav>
+  <div class="side-sec">
+    <label>Data &amp; backup</label>
+    <button class="sbtn" id="exp">Export backup (JSON)</button>
+    <button class="sbtn" id="imp">Import backup</button>
+    <input type="file" id="impF" accept=".json,application/json" hidden>
+    <button class="sbtn" id="inst" hidden>Install app</button>
+    <small id="bk"></small>
+  </div>
+</aside>
+<main id="view"></main>
 
-    <dialog id="dlg">
-      <h2>New event</h2>
-      <form method="dialog" id="evForm">
-        <label for="fName">Event name</label
-        ><input id="fName" required placeholder="Asifa &amp; Umar Wedding" />
-        <label for="fType">Type</label>
-        <select id="fType">
-          <option>Wedding</option>
-          <option>Engagement</option>
-          <option>Birthday</option>
-          <option>Family function</option>
-          <option>Housewarming</option>
-          <option>Other</option>
-        </select>
-        <label for="fDate">Date</label><input id="fDate" type="date" required />
-        <label for="fVenue">Venue</label
-        ><input id="fVenue" placeholder="Hall or address" />
-        <label for="fBudget">Total budget (₹)</label
-        ><input id="fBudget" type="number" min="0" value="500000" />
-        <div
-          style="
-            margin-top: 16px;
-            display: flex;
-            gap: 8px;
-            justify-content: flex-end;
-          "
-        >
-          <button type="button" class="btn ghost" id="cancel">Cancel</button>
-          <button class="btn" value="ok">Create event</button>
-        </div>
-      </form>
-    </dialog>
+<dialog id="dlg">
+  <h2>New event</h2>
+  <form method="dialog" id="evForm">
+    <label for="fName">Event name</label><input id="fName" required placeholder="Asifa &amp; Umar Wedding">
+    <label for="fType">Type</label>
+    <select id="fType"><option>Wedding</option><option>Engagement</option><option>Birthday</option><option>Family function</option><option>Housewarming</option><option>Other</option></select>
+    <label for="fDate">Date</label><input id="fDate" type="date" required>
+    <label for="fVenue">Venue</label><input id="fVenue" placeholder="Hall or address">
+    <label for="fBudget">Total budget (₹)</label><input id="fBudget" type="number" min="0" value="500000">
+    <div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end">
+      <button type="button" class="btn ghost" id="cancel">Cancel</button>
+      <button class="btn" value="ok">Create event</button>
+    </div>
+  </form>
+</dialog>
 
-    <script>
-      const KEY = "utsav-events-v1";
-      const TABS = [
-        "Overview",
-        "Guests",
-        "Budget",
-        "Tasks",
-        "Schedule",
-        "Vendors",
-      ];
-      const TASKS = {
-        Wedding: [
-          "Fix date and venue",
-          "Book caterer",
-          "Book photographer",
-          "Send invitations",
-          "Buy outfits",
-          "Book decorator",
-          "Plan mehendi and sangeet",
-          "Arrange guest stay",
-        ],
-        Engagement: [
-          "Fix date and venue",
-          "Book photographer",
-          "Send invitations",
-          "Buy outfits",
-          "Order cake",
-        ],
-        Birthday: [
-          "Choose venue",
-          "Order cake",
-          "Send invitations",
-          "Plan games and music",
-        ],
-        "Family function": [
-          "Fix date and venue",
-          "Plan menu",
-          "Invite relatives",
-          "Arrange seating",
-        ],
-        Housewarming: [
-          "Fix muhurat",
-          "Plan puja items",
-          "Invite guests",
-          "Plan menu",
-        ],
-        Other: ["Fix date and venue", "Send invitations"],
-      };
-      let S = load(),
-        tab = "Overview";
-      function load() {
-        try {
-          const d = JSON.parse(localStorage.getItem(KEY));
-          if (d && d.events) return d;
-        } catch (e) {}
-        return { events: [], cur: null };
-      }
-      function save() {
-        try {
-          localStorage.setItem(KEY, JSON.stringify(S));
-        } catch (e) {}
-      }
-      const $ = (id) => document.getElementById(id);
-      const uid = () => Math.random().toString(36).slice(2, 9);
-      const cur = () => S.events.find((e) => e.id === S.cur);
-      const inr = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
-      const esc = (s) =>
-        String(s ?? "").replace(
-          /[&<>"']/g,
-          (c) =>
-            ({
-              "&": "&amp;",
-              "<": "&lt;",
-              ">": "&gt;",
-              '"': "&quot;",
-              "'": "&#39;",
-            })[c],
-        );
-      function daysLeft(d) {
-        const t = new Date();
-        t.setHours(0, 0, 0, 0);
-        return Math.round((new Date(d + "T00:00:00") - t) / 864e5);
-      }
-      function fmtDate(d) {
-        return new Date(d + "T00:00:00").toLocaleDateString("en-IN", {
-          weekday: "long",
-          day: "numeric",
-          month: "long",
-          year: "numeric",
-        });
-      }
+<script>
+const KEY='utsav-events-v1';
+const TABS=['Overview','Guests','Budget','Tasks','Schedule','Vendors'];
+const TASKS={Wedding:['Fix date and venue','Book caterer','Book photographer','Send invitations','Buy outfits','Book decorator','Plan mehendi and sangeet','Arrange guest stay'],
+Engagement:['Fix date and venue','Book photographer','Send invitations','Buy outfits','Order cake'],
+Birthday:['Choose venue','Order cake','Send invitations','Plan games and music'],
+'Family function':['Fix date and venue','Plan menu','Invite relatives','Arrange seating'],
+Housewarming:['Fix muhurat','Plan puja items','Invite guests','Plan menu'],Other:['Fix date and venue','Send invitations']};
+let S=load(),tab='Overview';
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.events)return d}catch(e){}return{events:[],cur:null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const cur=()=>S.events.find(e=>e.id===S.cur);
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function daysLeft(d){const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(d+'T00:00:00')-t)/864e5)}
+function fmtDate(d){return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
 
-      function render() {
-        $("evSel").innerHTML =
-          S.events
-            .map(
-              (e) =>
-                `<option value="${e.id}" ${e.id === S.cur ? "selected" : ""}>${esc(e.name)}</option>`,
-            )
-            .join("") || "<option>No events yet</option>";
-        $("nav").innerHTML = TABS.map(
-          (t) =>
-            `<button class="${t === tab ? "on" : ""}" data-t="${t}">${t}</button>`,
-        ).join("");
-        const e = cur(),
-          v = $("view");
-        if (!e) {
-          v.innerHTML = `<div class="panel"><h2>Plan your first event</h2><p class="empty">Create a wedding, engagement, birthday or family function. We add a starter checklist for you.</p><button class="btn" onclick="openNew()">Create event</button></div>`;
-          return;
-        }
-        ({ Overview, Guests, Budget, Tasks, Schedule, Vendors })[tab](e, v);
-      }
+function render(){
+  $('evSel').innerHTML=S.events.map(e=>`<option value="${e.id}" ${e.id===S.cur?'selected':''}>${esc(e.name)}</option>`).join('')||'<option>No events yet</option>';
+  $('nav').innerHTML=TABS.map(t=>`<button class="${t===tab?'on':''}" data-t="${t}">${t}</button>`).join('');
+  showBackupInfo();
+  const e=cur(),v=$('view');
+  if(!e){v.innerHTML=`<div class="panel"><h2>Plan your first event</h2><p class="empty">Create a wedding, engagement, birthday or family function. We add a starter checklist for you.</p><button class="btn" onclick="openNew()">Create event</button></div>`;return}
+  ({Overview,Guests,Budget,Tasks,Schedule,Vendors})[tab](e,v);
+}
 
-      function Overview(e, v) {
-        const dl = daysLeft(e.date),
-          g = e.guests,
-          att = g
-            .filter((x) => x.rsvp === "Yes")
-            .reduce((a, x) => a + 1 + (+x.plus || 0), 0);
-        const spent = e.budget.items.reduce((a, x) => a + (+x.paid || 0), 0),
-          est = e.budget.items.reduce((a, x) => a + (+x.est || 0), 0);
-        const done = e.tasks.filter((t) => t.done).length,
-          pct = e.tasks.length ? Math.round((done / e.tasks.length) * 100) : 0;
-        v.innerHTML = `<div class="hero"><div><h2>${esc(e.name)}</h2><p>${esc(e.type)} · ${fmtDate(e.date)}</p><p>${esc(e.venue || "Venue not set")}</p></div>
-  <div class="count"><b>${dl >= 0 ? dl : 0}</b><span>${dl > 0 ? "days to go" : dl === 0 ? "It’s today!" : "Event completed"}</span></div></div>
+function Overview(e,v){
+  const dl=daysLeft(e.date),g=e.guests,att=g.filter(x=>x.rsvp==='Yes').reduce((a,x)=>a+1+(+x.plus||0),0);
+  const spent=e.budget.items.reduce((a,x)=>a+(+x.paid||0),0),est=e.budget.items.reduce((a,x)=>a+(+x.est||0),0);
+  const done=e.tasks.filter(t=>t.done).length,pct=e.tasks.length?Math.round(done/e.tasks.length*100):0;
+  v.innerHTML=`<div class="hero"><div><h2>${esc(e.name)}</h2><p>${esc(e.type)} · ${fmtDate(e.date)}</p><p>${esc(e.venue||'Venue not set')}</p></div>
+  <div class="count"><b>${dl>=0?dl:0}</b><span>${dl>0?'days to go':dl===0?'It’s today!':'Event completed'}</span></div></div>
   <div class="stats">
    <div class="stat"><b>${att}</b><span>Confirmed attendees (${g.length} invited)</span></div>
-   <div class="stat"><b>${inr(spent)}</b><span>Paid of ${inr(e.budget.total)}</span><div class="bar"><i style="width:${Math.min(100, e.budget.total ? (spent / e.budget.total) * 100 : 0)}%"></i></div></div>
+   <div class="stat"><b>${inr(spent)}</b><span>Paid of ${inr(e.budget.total)}</span><div class="bar"><i style="width:${Math.min(100,e.budget.total?spent/e.budget.total*100:0)}%"></i></div></div>
    <div class="stat"><b>${pct}%</b><span>${done} of ${e.tasks.length} tasks done</span><div class="bar"><i style="width:${pct}%"></i></div></div>
    <div class="stat"><b>${e.vendors.length}</b><span>Vendors booked</span></div></div>
-  <div class="panel"><h3>Next up</h3>${
-    e.tasks
-      .filter((t) => !t.done)
-      .slice(0, 4)
-      .map(
-        (t) =>
-          `<div class="task"><span>${esc(t.text)}</span><small>${t.due ? fmtDate(t.due) : ""}</small></div>`,
-      )
-      .join("") || '<p class="empty">All tasks are done.</p>'
-  }</div>
+  <div class="panel"><h3>Next up</h3>${e.tasks.filter(t=>!t.done).slice(0,4).map(t=>`<div class="task"><span>${esc(t.text)}</span><small>${t.due?fmtDate(t.due):''}</small></div>`).join('')||'<p class="empty">All tasks are done.</p>'}</div>
   <div class="panel no-print"><button class="btn" onclick="window.print()">Print summary</button> <button class="btn ghost" onclick="delEvent()">Delete this event</button></div>`;
-      }
+}
 
-      function Guests(e, v) {
-        const c = (r) => e.guests.filter((x) => x.rsvp === r).length;
-        v.innerHTML = `<div class="panel"><h3>Guest list</h3>
-  <p class="empty" style="padding-top:0">Yes: ${c("Yes")} · Maybe: ${c("Maybe")} · No: ${c("No")} · Pending: ${c("Pending")}</p>
+function Guests(e,v){
+  const c=r=>e.guests.filter(x=>x.rsvp===r).length;
+  v.innerHTML=`<div class="panel"><h3>Guest list</h3>
+  <p class="empty" style="padding-top:0">Yes: ${c('Yes')} · Maybe: ${c('Maybe')} · No: ${c('No')} · Pending: ${c('Pending')}</p>
   <div class="row"><input id="gN" placeholder="Name"><input id="gP" placeholder="Phone"><input id="gS" placeholder="Side / group (e.g. Bride)"><input id="gX" type="number" min="0" placeholder="Extra guests"><button class="btn" id="gA">Add guest</button></div>
-  <div class="row"><input id="gQ" placeholder="Search guests"></div>
+  <div class="row"><input id="gQ" placeholder="Search guests"><button class="btn gold" id="gCsv">Export guests (CSV)</button></div>
   <div class="tbl"><table><thead><tr><th>Name</th><th>Phone</th><th>Group</th><th>+</th><th>RSVP</th><th></th></tr></thead><tbody id="gB"></tbody></table></div></div>`;
-        const draw = () => {
-          const q = $("gQ").value.toLowerCase();
-          const rows = e.guests.filter((x) =>
-            (x.name + x.group).toLowerCase().includes(q),
-          );
-          $("gB").innerHTML =
-            rows
-              .map(
-                (
-                  x,
-                ) => `<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.group)}</td><td>${x.plus || 0}</td>
-    <td><button class="tag ${x.rsvp === "Yes" ? "yes" : x.rsvp === "No" ? "no" : x.rsvp === "Maybe" ? "maybe" : ""}" data-g="${x.id}" title="Change RSVP">${x.rsvp}</button></td>
-    <td><button class="btn ghost" data-dg="${x.id}" aria-label="Remove ${esc(x.name)}">Remove</button></td></tr>`,
-              )
-              .join("") ||
-            '<tr><td colspan="6" class="empty">No guests yet. Add your first guest above.</td></tr>';
-        };
-        draw();
-        $("gQ").oninput = draw;
-        $("gA").onclick = () => {
-          const n = $("gN").value.trim();
-          if (!n) return $("gN").focus();
-          e.guests.push({
-            id: uid(),
-            name: n,
-            phone: $("gP").value,
-            group: $("gS").value,
-            plus: $("gX").value || 0,
-            rsvp: "Pending",
-          });
-          save();
-          Guests(e, v);
-        };
-        $("gB").onclick = (ev) => {
-          const t = ev.target;
-          if (t.dataset.g) {
-            const g = e.guests.find((x) => x.id === t.dataset.g),
-              o = ["Pending", "Yes", "Maybe", "No"];
-            g.rsvp = o[(o.indexOf(g.rsvp) + 1) % 4];
-            save();
-            Guests(e, v);
-          }
-          if (t.dataset.dg) {
-            e.guests = e.guests.filter((x) => x.id !== t.dataset.dg);
-            save();
-            Guests(e, v);
-          }
-        };
-      }
+  const draw=()=>{const q=$('gQ').value.toLowerCase();
+    const rows=e.guests.filter(x=>(x.name+x.group).toLowerCase().includes(q));
+    $('gB').innerHTML=rows.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.group)}</td><td>${x.plus||0}</td>
+    <td><button class="tag ${x.rsvp==='Yes'?'yes':x.rsvp==='No'?'no':x.rsvp==='Maybe'?'maybe':''}" data-g="${x.id}" title="Change RSVP">${x.rsvp}</button></td>
+    <td><button class="btn ghost" data-dg="${x.id}" aria-label="Remove ${esc(x.name)}">Remove</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No guests yet. Add your first guest above.</td></tr>'};
+  draw();$('gQ').oninput=draw;
+  $('gCsv').onclick=()=>download(slug(e.name)+'-guests.csv',toCsv(['Name','Phone','Group','Extra guests','RSVP'],e.guests.map(x=>[x.name,x.phone,x.group,+x.plus||0,x.rsvp])),'text/csv;charset=utf-8');
+  $('gA').onclick=()=>{const n=$('gN').value.trim();if(!n)return $('gN').focus();
+    e.guests.push({id:uid(),name:n,phone:$('gP').value,group:$('gS').value,plus:$('gX').value||0,rsvp:'Pending'});save();Guests(e,v)};
+  $('gB').onclick=ev=>{const t=ev.target;
+    if(t.dataset.g){const g=e.guests.find(x=>x.id===t.dataset.g),o=['Pending','Yes','Maybe','No'];g.rsvp=o[(o.indexOf(g.rsvp)+1)%4];save();Guests(e,v)}
+    if(t.dataset.dg){e.guests=e.guests.filter(x=>x.id!==t.dataset.dg);save();Guests(e,v)}};
+}
 
-      function Budget(e, v) {
-        const b = e.budget,
-          est = b.items.reduce((a, x) => a + (+x.est || 0), 0),
-          paid = b.items.reduce((a, x) => a + (+x.paid || 0), 0);
-        v.innerHTML = `<div class="stats"><div class="stat"><b>${inr(b.total)}</b><span>Total budget</span></div><div class="stat"><b>${inr(est)}</b><span>Estimated</span></div>
-  <div class="stat"><b>${inr(paid)}</b><span>Paid</span></div><div class="stat"><b style="color:${b.total - est < 0 ? "var(--rose)" : "var(--ok)"}">${inr(b.total - est)}</b><span>${b.total - est < 0 ? "Over budget" : "Left to allocate"}</span></div></div>
+function Budget(e,v){
+  const b=e.budget,est=b.items.reduce((a,x)=>a+(+x.est||0),0),paid=b.items.reduce((a,x)=>a+(+x.paid||0),0);
+  v.innerHTML=`<div class="stats"><div class="stat"><b>${inr(b.total)}</b><span>Total budget</span></div><div class="stat"><b>${inr(est)}</b><span>Estimated</span></div>
+  <div class="stat"><b>${inr(paid)}</b><span>Paid</span></div><div class="stat"><b style="color:${b.total-est<0?'var(--rose)':'var(--ok)'}">${inr(b.total-est)}</b><span>${b.total-est<0?'Over budget':'Left to allocate'}</span></div></div>
   <div class="panel"><h3>Expenses</h3>
   <div class="row"><input id="bC" placeholder="Item (e.g. Catering)"><input id="bE" type="number" min="0" placeholder="Estimate ₹"><input id="bP" type="number" min="0" placeholder="Paid ₹"><button class="btn" id="bA">Add expense</button></div>
   <div class="tbl"><table><thead><tr><th>Item</th><th>Estimate</th><th>Paid</th><th>Balance</th><th></th></tr></thead><tbody>
-  ${b.items.map((x) => `<tr><td>${esc(x.cat)}</td><td>${inr(x.est)}</td><td>${inr(x.paid)}</td><td>${inr(x.est - x.paid)}</td><td><button class="btn ghost" data-d="${x.id}" aria-label="Remove ${esc(x.cat)}">Remove</button></td></tr>`).join("") || '<tr><td colspan="5" class="empty">No expenses yet. Add venue, catering and decor first.</td></tr>'}
+  ${b.items.map(x=>`<tr><td>${esc(x.cat)}</td><td>${inr(x.est)}</td><td>${inr(x.paid)}</td><td>${inr(x.est-x.paid)}</td><td><button class="btn ghost" data-d="${x.id}" aria-label="Remove ${esc(x.cat)}">Remove</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No expenses yet. Add venue, catering and decor first.</td></tr>'}
   </tbody></table></div>
-  <div class="row" style="margin-top:14px;max-width:320px"><label for="bT" style="align-self:center">Total budget ₹</label><input id="bT" type="number" min="0" value="${b.total}"></div></div>`;
-        $("bT").onchange = (ev) => {
-          b.total = +ev.target.value || 0;
-          save();
-          Budget(e, v);
-        };
-        $("bA").onclick = () => {
-          const c = $("bC").value.trim();
-          if (!c) return $("bC").focus();
-          b.items.push({
-            id: uid(),
-            cat: c,
-            est: +$("bE").value || 0,
-            paid: +$("bP").value || 0,
-          });
-          save();
-          Budget(e, v);
-        };
-        v.onclick = (ev) => {
-          const d = ev.target.dataset.d;
-          if (d && tab === "Budget") {
-            b.items = b.items.filter((x) => x.id !== d);
-            save();
-            Budget(e, v);
-          }
-        };
-      }
+  <div class="row" style="margin-top:14px;max-width:320px"><label for="bT" style="align-self:center">Total budget ₹</label><input id="bT" type="number" min="0" value="${b.total}"></div>
+  <button class="btn gold" id="bCsv">Export budget (CSV)</button></div>`;
+  $('bCsv').onclick=()=>download(slug(e.name)+'-budget.csv',toCsv(['Item','Estimate','Paid','Balance'],[...b.items.map(x=>[x.cat,+x.est||0,+x.paid||0,(+x.est||0)-(+x.paid||0)]),['TOTAL',est,paid,est-paid],['Total budget',b.total,'',b.total-est]]),'text/csv;charset=utf-8');
+  $('bT').onchange=ev=>{b.total=+ev.target.value||0;save();Budget(e,v)};
+  $('bA').onclick=()=>{const c=$('bC').value.trim();if(!c)return $('bC').focus();b.items.push({id:uid(),cat:c,est:+$('bE').value||0,paid:+$('bP').value||0});save();Budget(e,v)};
+  v.onclick=ev=>{const d=ev.target.dataset.d;if(d&&tab==='Budget'){b.items=b.items.filter(x=>x.id!==d);save();Budget(e,v)}};
+}
 
-      function Tasks(e, v) {
-        v.innerHTML = `<div class="panel"><h3>Checklist</h3><div class="row"><input id="tT" placeholder="New task"><input id="tD" type="date"><button class="btn" id="tA">Add task</button></div><div id="tL"></div></div>`;
-        $("tL").innerHTML =
-          e.tasks
-            .map(
-              (t) =>
-                `<div class="task ${t.done ? "done" : ""}"><input type="checkbox" data-c="${t.id}" ${t.done ? "checked" : ""} aria-label="Mark done"><span>${esc(t.text)}</span><small>${t.due ? fmtDate(t.due) : ""}</small><button class="btn ghost" data-d="${t.id}" aria-label="Remove task">Remove</button></div>`,
-            )
-            .join("") || '<p class="empty">No tasks yet.</p>';
-        $("tA").onclick = () => {
-          const x = $("tT").value.trim();
-          if (!x) return $("tT").focus();
-          e.tasks.push({ id: uid(), text: x, due: $("tD").value, done: false });
-          save();
-          Tasks(e, v);
-        };
-        $("tL").onclick = (ev) => {
-          const t = ev.target;
-          if (t.dataset.c) {
-            const k = e.tasks.find((x) => x.id === t.dataset.c);
-            k.done = t.checked;
-            save();
-            Tasks(e, v);
-          }
-          if (t.dataset.d) {
-            e.tasks = e.tasks.filter((x) => x.id !== t.dataset.d);
-            save();
-            Tasks(e, v);
-          }
-        };
-      }
+function Tasks(e,v){
+  v.innerHTML=`<div class="panel"><h3>Checklist</h3><div class="row"><input id="tT" placeholder="New task"><input id="tD" type="date"><button class="btn" id="tA">Add task</button></div><div id="tL"></div></div>`;
+  $('tL').innerHTML=e.tasks.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-c="${t.id}" ${t.done?'checked':''} aria-label="Mark done"><span>${esc(t.text)}</span><small>${t.due?fmtDate(t.due):''}</small><button class="btn ghost" data-d="${t.id}" aria-label="Remove task">Remove</button></div>`).join('')||'<p class="empty">No tasks yet.</p>';
+  $('tA').onclick=()=>{const x=$('tT').value.trim();if(!x)return $('tT').focus();e.tasks.push({id:uid(),text:x,due:$('tD').value,done:false});save();Tasks(e,v)};
+  $('tL').onclick=ev=>{const t=ev.target;
+    if(t.dataset.c){const k=e.tasks.find(x=>x.id===t.dataset.c);k.done=t.checked;save();Tasks(e,v)}
+    if(t.dataset.d){e.tasks=e.tasks.filter(x=>x.id!==t.dataset.d);save();Tasks(e,v)}};
+}
 
-      function Schedule(e, v) {
-        const s = [...e.schedule].sort((a, b) => a.time.localeCompare(b.time));
-        v.innerHTML = `<div class="panel"><h3>Day-of schedule</h3><div class="row"><input id="sT" type="time"><input id="sN" placeholder="Ritual or activity (e.g. Nikah, Lunch)"><button class="btn" id="sA">Add to schedule</button></div>
-  <div class="tl">${s.map((x) => `<div><b>${x.time}</b><span>${esc(x.text)}</span><button class="btn ghost" data-d="${x.id}" aria-label="Remove">Remove</button></div>`).join("") || '<p class="empty">Add the first ritual or activity with its time.</p>'}</div></div>`;
-        $("sA").onclick = () => {
-          if (!$("sT").value || !$("sN").value.trim()) return;
-          e.schedule.push({
-            id: uid(),
-            time: $("sT").value,
-            text: $("sN").value.trim(),
-          });
-          save();
-          Schedule(e, v);
-        };
-        v.onclick = (ev) => {
-          const d = ev.target.dataset.d;
-          if (d && tab === "Schedule") {
-            e.schedule = e.schedule.filter((x) => x.id !== d);
-            save();
-            Schedule(e, v);
-          }
-        };
-      }
+function Schedule(e,v){
+  const s=[...e.schedule].sort((a,b)=>a.time.localeCompare(b.time));
+  v.innerHTML=`<div class="panel"><h3>Day-of schedule</h3><div class="row"><input id="sT" type="time"><input id="sN" placeholder="Ritual or activity (e.g. Nikah, Lunch)"><button class="btn" id="sA">Add to schedule</button></div>
+  <div class="tl">${s.map(x=>`<div><b>${x.time}</b><span>${esc(x.text)}</span><button class="btn ghost" data-d="${x.id}" aria-label="Remove">Remove</button></div>`).join('')||'<p class="empty">Add the first ritual or activity with its time.</p>'}</div></div>`;
+  $('sA').onclick=()=>{if(!$('sT').value||!$('sN').value.trim())return;e.schedule.push({id:uid(),time:$('sT').value,text:$('sN').value.trim()});save();Schedule(e,v)};
+  v.onclick=ev=>{const d=ev.target.dataset.d;if(d&&tab==='Schedule'){e.schedule=e.schedule.filter(x=>x.id!==d);save();Schedule(e,v)}};
+}
 
-      function Vendors(e, v) {
-        v.innerHTML = `<div class="panel"><h3>Vendors</h3><div class="row"><input id="vN" placeholder="Vendor name"><input id="vR" placeholder="Role (caterer, decor…)"><input id="vP" placeholder="Phone"><button class="btn" id="vA">Add vendor</button></div>
+function Vendors(e,v){
+  v.innerHTML=`<div class="panel"><h3>Vendors</h3><div class="row"><input id="vN" placeholder="Vendor name"><input id="vR" placeholder="Role (caterer, decor…)"><input id="vP" placeholder="Phone"><button class="btn" id="vA">Add vendor</button></div>
   <div class="tbl"><table><thead><tr><th>Name</th><th>Role</th><th>Phone</th><th></th></tr></thead><tbody>
-  ${e.vendors.map((x) => `<tr><td>${esc(x.name)}</td><td>${esc(x.role)}</td><td>${x.phone ? `<a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>` : ""}</td><td><button class="btn ghost" data-d="${x.id}" aria-label="Remove ${esc(x.name)}">Remove</button></td></tr>`).join("") || '<tr><td colspan="4" class="empty">No vendors saved. Keep every contact in one place.</td></tr>'}</tbody></table></div></div>`;
-        $("vA").onclick = () => {
-          const n = $("vN").value.trim();
-          if (!n) return $("vN").focus();
-          e.vendors.push({
-            id: uid(),
-            name: n,
-            role: $("vR").value,
-            phone: $("vP").value,
-          });
-          save();
-          Vendors(e, v);
-        };
-        v.onclick = (ev) => {
-          const d = ev.target.dataset.d;
-          if (d && tab === "Vendors") {
-            e.vendors = e.vendors.filter((x) => x.id !== d);
-            save();
-            Vendors(e, v);
-          }
-        };
-      }
+  ${e.vendors.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.role)}</td><td>${x.phone?`<a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>`:''}</td><td><button class="btn ghost" data-d="${x.id}" aria-label="Remove ${esc(x.name)}">Remove</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">No vendors saved. Keep every contact in one place.</td></tr>'}</tbody></table></div></div>`;
+  $('vA').onclick=()=>{const n=$('vN').value.trim();if(!n)return $('vN').focus();e.vendors.push({id:uid(),name:n,role:$('vR').value,phone:$('vP').value});save();Vendors(e,v)};
+  v.onclick=ev=>{const d=ev.target.dataset.d;if(d&&tab==='Vendors'){e.vendors=e.vendors.filter(x=>x.id!==d);save();Vendors(e,v)}};
+}
 
-      function openNew() {
-        $("evForm").reset();
-        $("dlg").showModal();
-      }
-      function delEvent() {
-        if (!confirm("Delete this event and all its data?")) return;
-        S.events = S.events.filter((x) => x.id !== S.cur);
-        S.cur = S.events[0]?.id || null;
-        save();
-        render();
-      }
-      $("newEv").onclick = openNew;
-      $("cancel").onclick = () => $("dlg").close();
-      $("evForm").onsubmit = () => {
-        const type = $("fType").value;
-        const ev = {
-          id: uid(),
-          name: $("fName").value.trim(),
-          type,
-          date: $("fDate").value,
-          venue: $("fVenue").value,
-          guests: [],
-          budget: { total: +$("fBudget").value || 0, items: [] },
-          tasks: (TASKS[type] || []).map((t) => ({
-            id: uid(),
-            text: t,
-            due: "",
-            done: false,
-          })),
-          schedule: [],
-          vendors: [],
-        };
-        S.events.push(ev);
-        S.cur = ev.id;
-        tab = "Overview";
-        save();
-        render();
-      };
-      $("evSel").onchange = (e) => {
-        S.cur = e.target.value;
-        save();
-        render();
-      };
-      $("nav").onclick = (e) => {
-        if (e.target.dataset.t) {
-          tab = e.target.dataset.t;
-          render();
-        }
-      };
-      render();
-    </script>
-  </body>
+/* ---------- Download helpers, CSV, backup ---------- */
+function download(name,text,type){
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type}));
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+const slug=s=>String(s||'event').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'event';
+function csvCell(v){
+  let t=String(v??'');
+  if(typeof v!=='number'&&/^[=+\-@\t\r]/.test(t))t="'"+t; // stops Excel running typed text as a formula
+  return '"'+t.replace(/"/g,'""')+'"';
+}
+function toCsv(head,rows){return '\ufeff'+[head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n')}
+
+function showBackupInfo(){
+  const el=$('bk');if(!el)return;
+  if(!S.events.length){el.textContent='';el.className='';return}
+  if(!S.lastBackup){el.textContent='No backup yet. Export one to stay safe.';el.className='warn';return}
+  const d=Math.floor((Date.now()-new Date(S.lastBackup))/864e5);
+  el.textContent='Last backup: '+new Date(S.lastBackup).toLocaleDateString('en-IN')+(d>=7?' (over a week ago)':'');
+  el.className=d>=7?'warn':'';
+}
+$('exp').onclick=()=>{
+  if(!S.events.length)return alert('Create an event first, then export a backup.');
+  S.lastBackup=new Date().toISOString();save();
+  const payload={app:'utsav',version:1,exported:S.lastBackup,data:{events:S.events,cur:S.cur}};
+  download('utsav-backup-'+S.lastBackup.slice(0,10)+'.json',JSON.stringify(payload,null,2),'application/json');
+  showBackupInfo();
+};
+$('imp').onclick=()=>$('impF').click();
+function cleanEvent(x){
+  const arr=a=>Array.isArray(a)?a:[];
+  return{id:String(x.id||uid()),name:String(x.name||'Untitled event'),type:String(x.type||'Other'),date:String(x.date||''),venue:String(x.venue||''),
+    guests:arr(x.guests).map(g=>({id:String(g.id||uid()),name:String(g.name||''),phone:String(g.phone||''),group:String(g.group||''),plus:+g.plus||0,rsvp:['Yes','No','Maybe','Pending'].includes(g.rsvp)?g.rsvp:'Pending'})),
+    budget:{total:+(x.budget&&x.budget.total)||0,items:arr(x.budget&&x.budget.items).map(i=>({id:String(i.id||uid()),cat:String(i.cat||''),est:+i.est||0,paid:+i.paid||0}))},
+    tasks:arr(x.tasks).map(t=>({id:String(t.id||uid()),text:String(t.text||''),due:String(t.due||''),done:!!t.done})),
+    schedule:arr(x.schedule).map(t=>({id:String(t.id||uid()),time:String(t.time||'00:00'),text:String(t.text||'')})),
+    vendors:arr(x.vendors).map(t=>({id:String(t.id||uid()),name:String(t.name||''),role:String(t.role||''),phone:String(t.phone||'')}))};
+}
+$('impF').onchange=async ev=>{
+  const f=ev.target.files[0];ev.target.value='';if(!f)return;
+  try{
+    const obj=JSON.parse(await f.text());
+    if(obj.app!=='utsav'||!obj.data||!Array.isArray(obj.data.events))throw new Error('bad');
+    const inc=obj.data.events.map(cleanEvent);
+    if(!inc.length)return alert('This backup has no events.');
+    if(!confirm('Import '+inc.length+' event(s)? Events with the same ID are replaced by the backup. Other events stay as they are.'))return;
+    inc.forEach(n=>{const i=S.events.findIndex(x=>x.id===n.id);i>=0?S.events[i]=n:S.events.push(n)});
+    if(!cur())S.cur=inc[0].id;
+    save();render();showBackupInfo();alert('Backup imported.');
+  }catch(e){alert('Could not read this file. Choose a backup that was exported from Utsav (.json).')}
+};
+
+/* ---------- Offline app (PWA) ---------- */
+let installEv=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;$('inst').hidden=false});
+addEventListener('appinstalled',()=>{$('inst').hidden=true;installEv=null});
+$('inst').onclick=async()=>{if(!installEv)return;installEv.prompt();await installEv.userChoice;installEv=null;$('inst').hidden=true};
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); // asks the browser not to auto-delete your data
+
+function openNew(){$('evForm').reset();$('dlg').showModal()}
+function delEvent(){if(!confirm('Delete this event and all its data?'))return;S.events=S.events.filter(x=>x.id!==S.cur);S.cur=S.events[0]?.id||null;save();render()}
+$('newEv').onclick=openNew;
+$('cancel').onclick=()=>$('dlg').close();
+$('evForm').onsubmit=()=>{
+  const type=$('fType').value;
+  const ev={id:uid(),name:$('fName').value.trim(),type,date:$('fDate').value,venue:$('fVenue').value,guests:[],
+    budget:{total:+$('fBudget').value||0,items:[]},tasks:(TASKS[type]||[]).map(t=>({id:uid(),text:t,due:'',done:false})),schedule:[],vendors:[]};
+  S.events.push(ev);S.cur=ev.id;tab='Overview';save();render();
+};
+$('evSel').onchange=e=>{S.cur=e.target.value;save();render()};
+$('nav').onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;render()}};
+render();
+</script>
+</body>
 </html>
